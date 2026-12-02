@@ -1,5 +1,16 @@
 # Xray
 
+[![CI](https://github.com/adrianeyre/xray/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/adrianeyre/xray/actions/workflows/ci.yml?query=branch%3Amain)
+[![Coverage](https://codecov.io/gh/adrianeyre/xray/graph/badge.svg?branch=main)](https://codecov.io/gh/adrianeyre/xray)
+[![Latest release](https://img.shields.io/github/v/release/adrianeyre/xray?sort=semver)](https://github.com/adrianeyre/xray/releases/latest)
+[![Project site](https://img.shields.io/website?url=https%3A%2F%2Fxray.adrianeyre.co.uk&label=site)](https://xray.adrianeyre.co.uk/)
+[![Node](https://img.shields.io/badge/node-%3E%3D26-339933?logo=node.js&logoColor=white)](package.json)
+[![pnpm](https://img.shields.io/badge/pnpm-%3E%3D12-F69220?logo=pnpm&logoColor=white)](package.json)
+[![.NET SDK](https://img.shields.io/badge/.NET%20SDK-%3E%3D8-512BD4?logo=dotnet&logoColor=white)](docs/processes/ci.md)
+[![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-FE5196?logo=conventionalcommits&logoColor=white)](https://www.conventionalcommits.org)
+[![semantic-release](https://img.shields.io/badge/semantic--release-conventionalcommits-e10079?logo=semantic-release)](https://github.com/semantic-release/semantic-release)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 Xray turns compiled .NET applications back into **buildable, runnable C# solutions**.
 
 Point it at a .NET `.exe` or `.dll`, or a folder holding an application and its DLLs, and Xray decompiles it, resolves its dependencies, generates an SDK-style Visual Studio solution, and verifies it with `dotnet build`, then shows you the recovered code in your browser and lets you download it as a zip. Where a perfect result isn't possible, it tells you exactly what's missing.
