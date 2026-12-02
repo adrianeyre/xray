@@ -21,6 +21,8 @@ export default defineConfig({
       ],
       reporter: ["text-summary", "lcov"],
       reportsDirectory: "coverage",
+      // A shard with a failing test still reports what it covered.
+      reportOnFailure: true,
     },
     projects: ["packages/*", "fixtures"],
   },
