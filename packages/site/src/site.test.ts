@@ -507,9 +507,10 @@ describe("Xray's icons", () => {
 describe("the README", () => {
   it("shows the social card and every screenshot of the UI, with words for those who cannot see them", async () => {
     const readme = await repositoryFile("README.md");
-    const images = [...readme.matchAll(/!\[([^\]]+)\]\(([^)]+)\)/g)].map(
-      (match) => ({ alt: match[1] ?? "", path: match[2] ?? "" }),
-    );
+    // Its own images, in the repository; not the status badges at its top.
+    const images = [...readme.matchAll(/!\[([^\]]+)\]\(([^)]+)\)/g)]
+      .map((match) => ({ alt: match[1] ?? "", path: match[2] ?? "" }))
+      .filter((image) => !/^https?:\/\//.test(image.path));
 
     expect(images.map((image) => image.path)).toEqual([
       `packages/site/static/${SOCIAL_CARD.file}`,

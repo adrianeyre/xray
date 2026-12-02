@@ -1,0 +1,19 @@
+# Codecov (docs/processes/ci.md#coverage): each of the CI workflow's four
+# Linux test shards uploads its own report; wait for all of them before
+# reporting the commit's coverage, so a partial figure is never shown.
+codecov:
+  notify:
+    after_n_builds: 4
+
+comment:
+  after_n_builds: 4
+
+coverage:
+  status:
+    # Reported, never blocking.
+    project:
+      default:
+        informational: true
+    patch:
+      default:
+        informational: true

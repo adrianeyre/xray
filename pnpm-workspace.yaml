@@ -4,9 +4,10 @@ packages:
 
 # Tool versions shared by the root and every package, so they cannot drift apart.
 catalog:
-  '@types/node': ~26.6.5
+  '@types/node': ~26.6.11
   typescript: ~6.0.3
-  vitest: ^5.0.4
+  vitest: ^5.1.2
+  '@vitest/coverage-v8': ^5.1.2
 
 # tsx depends on esbuild, whose postinstall fetches its platform binary.
 allowBuilds:

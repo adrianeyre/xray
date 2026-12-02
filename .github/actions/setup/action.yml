@@ -1,0 +1,52 @@
+# What every job of the CI workflow (../../workflows/ci.yml) sets up after
+# checking out: pnpm, Node.js and, unless asked not to, the .NET SDK, then the
+# workspace's dependencies. Versions come from package.json: pnpm from
+# `packageManager`, Node.js from `devEngines.runtime`.
+name: Set up Xray
+description: Install pnpm, Node.js, the .NET SDK and the workspace's dependencies.
+
+inputs:
+  dotnet-version:
+    description: >-
+      The .NET SDK to install: 8 is the floor Xray supports. Empty for a job
+      that needs no .NET.
+    default: 8.0.x
+  cache:
+    description: >-
+      Whether to restore and save the pnpm store and NuGet packages. A job
+      that publishes leaves it off, so nothing another run wrote can reach what
+      it publishes.
+    default: "true"
+
+outputs:
+  dotnet-version:
+    description: The .NET SDK installed, or empty when none was.
+    value: ${{ steps.dotnet.outputs.dotnet-version }}
+
+runs:
+  using: composite
+  steps:
+    # pnpm goes first so setup-node can cache its store.
+    - uses: pnpm/action-setup@v6
+    - uses: actions/setup-node@v7
+      with:
+        node-version-file: package.json
+        cache: ${{ inputs.cache == 'true' && 'pnpm' || '' }}
+        package-manager-cache: ${{ inputs.cache == 'true' }}
+
+    - if: inputs.dotnet-version != ''
+      id: dotnet
+      uses: actions/setup-dotnet@v6
+      with:
+        dotnet-version: ${{ inputs.dotnet-version }}
+    # setup-dotnet's own cache requires a packages.lock.json, so cache the
+    # NuGet global-packages folder directly.
+    - if: inputs.dotnet-version != '' && inputs.cache == 'true'
+      uses: actions/cache@v6
+      with:
+        path: ~/.nuget/packages
+        key: nuget-${{ runner.os }}-${{ hashFiles('**/*.csproj', '**/*.props', '**/*.targets', '**/packages.lock.json') }}
+        restore-keys: nuget-${{ runner.os }}-
+
+    - run: pnpm install --frozen-lockfile
+      shell: bash

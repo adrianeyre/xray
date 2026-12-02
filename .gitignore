@@ -24,3 +24,6 @@ obj/
 
 # Fixtures built by the test tooling, kept between runs.
 /fixtures/.cache/
+
+# Test coverage, written by `pnpm test --coverage`.
+/coverage/

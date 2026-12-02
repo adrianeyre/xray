@@ -2,7 +2,7 @@
   "name": "@xray/server",
   "version": "0.0.0",
   "private": true,
-  "description": "Xray local web server \u2014 a thin adapter over @xray/core, bound to 127.0.0.1.",
+  "description": "Xray local web server — a thin adapter over @xray/core, bound to 127.0.0.1.",
   "license": "MIT",
   "type": "module",
   "exports": {
@@ -15,15 +15,15 @@
   "devDependencies": {
     "@types/node": "catalog:",
     "@xray/fixtures": "workspace:*",
-    "happy-dom": "^21.0.1",
+    "happy-dom": "^21.0.4",
     "tsx": "^4.23.15",
     "typescript": "catalog:",
     "vitest": "catalog:"
   },
   "dependencies": {
-    "@fastify/static": "^10.1.6",
+    "@fastify/static": "^11.0.0",
     "@xray/core": "workspace:*",
     "@xray/web": "workspace:*",
-    "fastify": "^5.12.7"
+    "fastify": "^5.12.8"
   }
 }

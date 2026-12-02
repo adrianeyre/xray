@@ -220,7 +220,7 @@ Every Fixture but `obfuscated` is built with the PDB the .NET SDK writes beside
 its Assembly (a portable one, unless its project asks otherwise, as
 `debug-symbols` does), so a Round-trip reconstructs it with its local names and
 source layout (FR-4).
-`packages/core/src/reconstruct/reconstruct.engine.test.ts` also Round-trips
+`packages/core/src/reconstruct/reconstruct-without-pdb.engine.test.ts` also Round-trips
 the ladder's Fixtures from a copy of their build output without the PDB, as an
 Assembly is often given.
 
@@ -271,7 +271,7 @@ its Assembly, rebuilds the Recovered Solution with `dotnet build`, then runs the
 original and the rebuilt program over every input in `inputs.json` and compares
 their stdout, stderr and exit code (PRD §10). The Reconstruction is passed in,
 so the harness does not depend on core. Core's tests pass in its own
-(`packages/core/src/reconstruct/reconstruct.engine.test.ts`), which fails the
+(`packages/core/src/reconstruct/reconstruct-*.engine.test.ts`), which fails the
 Round-trip unless it is a Full Reconstruction:
 
 ```ts

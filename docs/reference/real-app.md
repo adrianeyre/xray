@@ -57,7 +57,7 @@ pnpm real-app --json out.json  # and writes them as JSON
 
 It needs the network, to download the package and to look its references up on nuget.org. It prints the outcome, the projects and their types, how many references were resolved each way, whether each was as expected, and whether each input behaved identically, and exits 1 if anything was not as expected.
 
-CI runs it on every push and pull request as a job of its own, `real app`, on Windows, macOS and Linux. Unlike the benchmark, it blocks a merge: its outcome does not depend on the machine. Its results are in the run's summary, and in its `real-app-<os>` artifact as JSON.
+CI runs it on every push and pull request on Windows, macOS and Linux, in each OS's `Engine, Fixtures and real app` job ([Continuous integration](../processes/ci.md)). Unlike the benchmark, it blocks a merge: its outcome does not depend on the machine. Its results are in the run's summary, and in its `real-app-<os>` artifact as JSON.
 
 ## Results
 
