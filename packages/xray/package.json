@@ -42,8 +42,8 @@
     "access": "public"
   },
   "dependencies": {
-    "@fastify/static": "^10.1.6",
-    "fastify": "^5.12.7"
+    "@fastify/static": "^11.0.0",
+    "fastify": "^5.12.8"
   },
   "devDependencies": {
     "@types/node": "catalog:",
@@ -54,7 +54,7 @@
     "esbuild": "^0.28.2",
     "tsx": "^4.23.15",
     "typescript": "catalog:",
-    "vite": "^8.3.4",
+    "vite": "^8.4.0",
     "vitest": "catalog:"
   }
 }
