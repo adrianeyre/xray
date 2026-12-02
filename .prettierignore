@@ -7,3 +7,6 @@ docs/
 # Written by pnpm.
 pnpm-lock.yaml
 pnpm-workspace.yaml
+
+# Written by semantic-release (release.config.js).
+CHANGELOG.md
