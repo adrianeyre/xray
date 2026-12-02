@@ -735,6 +735,12 @@ describe("xray reconstruct", () => {
         // Nothing NuGet asked for before, as its audit data, is answered from
         // its cache.
         NUGET_HTTP_CACHE_PATH: join(parent, "http-cache"),
+        // Each build in processes of its own, which see the proxy and the
+        // cache above: not in an MSBuild node, or the MSBuild server, another
+        // test's build left running, started without them, whose NuGet would
+        // neither go through the trap nor use that cache.
+        MSBUILDDISABLENODEREUSE: "1",
+        DOTNET_CLI_DO_NOT_USE_MSBUILD_SERVER: "1",
       };
       try {
         const offline = await xray(
