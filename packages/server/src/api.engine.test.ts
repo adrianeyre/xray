@@ -119,12 +119,13 @@ describe("the server, reconstructing by path (against the real engine)", () => {
         "stage-finished build",
         "stage-skipped run",
       ]);
-      // Building takes seconds, reported at least once a second (FR-19).
+      // Building is reported as it goes, at least once a second (FR-19): on a
+      // fast or warm machine it can take under a second, so once.
       expect(
         progress.filter(
           (event) => event.kind === "stage-progress" && event.stage === "build",
         ).length,
-      ).toBeGreaterThan(1);
+      ).toBeGreaterThanOrEqual(1);
       const gaps = arrivals.slice(1).map((at, i) => at - (arrivals[i] ?? at));
       expect(Math.max(...gaps)).toBeLessThan(1_000);
       expect(new Set(progress.map((event) => event.stage))).toEqual(
