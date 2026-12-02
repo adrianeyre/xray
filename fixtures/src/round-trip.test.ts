@@ -50,7 +50,7 @@ async function temporaryFolder(): Promise<string> {
 /**
  * Stands in for a Reconstruction, so these tests prove the harness alone,
  * without core (whose own Round-trip test is in
- * packages/core/src/reconstruct/reconstruct.engine.test.ts): lays a Fixture's
+ * packages/core/src/reconstruct/reconstruct-*.engine.test.ts): lays a Fixture's
  * own source, the arithmetic Fixture's unless `fixture` names another folder,
  * out as a Recovered Solution — `<Name>.sln` beside `<Name>/<Name>.csproj` —
  * after passing `Program.cs` through `change`.
