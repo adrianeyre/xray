@@ -79,10 +79,11 @@ try {
 
   await rm(out, { recursive: true, force: true });
   await mkdir(out, { recursive: true });
-  const archives: string[] = [];
-  for (const target of TARGETS) {
-    archives.push(await bundle(target, version, app, shasums));
-  }
+  // Side by side: each target downloads its own Node.js and writes only its
+  // own folders, and the downloading is most of the time.
+  const archives = await Promise.all(
+    TARGETS.map((target) => bundle(target, version, app, shasums)),
+  );
 
   const sums = await Promise.all(
     archives.map(

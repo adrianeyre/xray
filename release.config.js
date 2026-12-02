@@ -49,17 +49,18 @@ export default {
         // tag and fail to publish it: version 1.0.0 should it not be tagged.
         verifyReleaseCmd:
           'cd "$RUNNER_TEMP" && if [ -n "$(npm view @adrianeyre/xray@${nextRelease.version} version 2>/dev/null)" ]; then echo "@adrianeyre/xray@${nextRelease.version} is on npm already: tag the commit it was published from v${nextRelease.version} (docs/processes/releasing.md)." >&2; exit 1; fi',
-        // Tests the new version as users install it (packed, then installed
-        // with `pnpm add -g`, then xray doctor, xray ui and a Round-trip), then
-        // packs it, which builds it through its prepack script; pnpm resolves
-        // the workspace: protocol in what it packs.
+        // Packs the new version, which builds it through its prepack script;
+        // pnpm resolves the workspace: protocol in what it packs. Its tests
+        // (packed, then installed with `pnpm add -g`, then xray doctor, xray ui
+        // and a Round-trip) are not run again here: the CI workflow's test
+        // shards ran them on every OS, on this commit, before this job starts.
         //
         // Then writes, from that tarball, the downloads the GitHub release
         // carries: for each OS and architecture, the package with a Node.js of
         // its own, so it runs without Node.js or pnpm installed, and their
         // SHA-256s (packages/xray/bundle.ts).
         prepareCmd:
-          'pnpm --filter @adrianeyre/xray test && pnpm --filter @adrianeyre/xray pack --pack-destination "$RUNNER_TEMP/xray-release" && pnpm --filter @adrianeyre/xray bundle "$RUNNER_TEMP/xray-release/adrianeyre-xray-${nextRelease.version}.tgz" "$PWD/packages/xray/release"',
+          'pnpm --filter @adrianeyre/xray pack --pack-destination "$RUNNER_TEMP/xray-release" && pnpm --filter @adrianeyre/xray bundle "$RUNNER_TEMP/xray-release/adrianeyre-xray-${nextRelease.version}.tgz" "$PWD/packages/xray/release"',
         // Publishes that tarball with npm trusted publishing: npm exchanges the
         // workflow's OIDC token for one that can publish, so no npm token is
         // stored anywhere, and gives the version provenance. npm lets a

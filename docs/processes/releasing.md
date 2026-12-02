@@ -78,12 +78,12 @@ A change that does not reach users, such as to tests, CI or docs, takes a type t
 
 ## How a release happens
 
-On every push to `main`, once the checks on every OS pass, the CI workflow's `release` job runs semantic-release, which:
+On every push to `main`, once the checks on every OS pass (its `CI passed` job, [Continuous integration](ci.md)), the CI workflow's `release` job runs semantic-release, which:
 
 1. Finds the last release, the latest tag `v<version>` on `main`, and reads the commits since. If none of them releases anything, it stops.
 2. Works out the next version from them, and checks that npm does not have it already.
 3. Writes it to `packages/xray/package.json`, and the release notes to the top of [`CHANGELOG.md`](../../CHANGELOG.md).
-4. Tests the package at that version, as CI does (`pnpm --filter @adrianeyre/xray test`), then packs it with `pnpm pack`, which builds it, and writes [the downloads](#the-downloads) from what it packed. A failing test stops the release here, before anything is committed, tagged or published.
+4. Packs the package at that version with `pnpm pack`, which builds it, and writes [the downloads](#the-downloads) from what it packed, all six side by side. Its tests (`pnpm --filter @adrianeyre/xray test`) are not run again: the CI workflow's test shards ran them on this commit, on every OS, and the release job runs only once they pass.
 5. Commits `packages/xray/package.json` and `CHANGELOG.md` to `main` as `chore(release): <version> [skip ci]`, and tags that commit `v<version>`. `[skip ci]` stops the commit starting the workflow again.
 6. Publishes the tarball to npm with [trusted publishing](https://docs.npmjs.com/trusted-publishers): `npm publish`, with no token, and with provenance. Until `@adrianeyre/xray` is on npm, it says so, in a notice on the run, and publishes nothing: the version is released, tagged and in the changelog all the same.
 7. Creates the GitHub release `v<version>`, with the release notes and the downloads attached, and comments on the issues and pull requests it includes.
